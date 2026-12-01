@@ -115,7 +115,7 @@ SurfChatApi.registerChatProcessor(logProcessor)
 
 ## Registry
 
-Die Prozessoren werden intern verwaltet. Die früheren Klassen `ChatProcessorRegistry` und `chatProcessorRegistry` sind kein Teil der öffentlichen API mehr; registriere Prozessoren ausschließlich über `SurfChatApi.registerChatProcessor(...)`.
+Die Prozessoren werden intern verwaltet; registriere sie ausschließlich über `SurfChatApi.registerChatProcessor(...)`.
 
 ---
 

@@ -71,14 +71,6 @@ SurfChatApi.registerMessageRedirector(DiscordChatRedirector)
 
 ---
 
-## MessageRedirectorRegistry
-
-{% hint style="warning" %}
-`MessageRedirectorRegistry` (`register`, `clear`, `redirectors`) ist in surf-core nicht mehr Teil der öffentlichen API. Nutze `SurfChatApi.registerMessageRedirector(...)`.
-{% endhint %}
-
----
-
 ## Externe Links
 
 * [GitHub – MessageRedirector.kt](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/chat/message/redirector/MessageRedirector.kt)

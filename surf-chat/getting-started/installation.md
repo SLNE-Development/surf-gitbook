@@ -7,7 +7,7 @@ description: >-
 # Installation
 
 {% hint style="info" %}
-surf-chat ist Teil von **surf-core** (ab Version 3.0.0). Alle früheren Player-Plugins (surf-chat, surf-clan, surf-friends, surf-settings, …) wurden zuerst in surf-player zusammengeführt und mit surf-core 3.0.0 in surf-core übernommen (Repository [SLNE-Development/surf-player](https://github.com/SLNE-Development/surf-player)). Die Artefakte `dev.slne.surf:surf-chat-api` und `dev.slne.surf.player:surf-player-api` existieren nicht mehr; die Chat-API ist Teil von `surf-core-api`.
+surf-chat ist die Chat-Funktion von **surf-core** (Repository [SLNE-Development/surf-player](https://github.com/SLNE-Development/surf-player)). Die Chat-API ist Teil von `surf-core-api-common` und damit in jedem `surf-core-api-<plattform>`-Artefakt enthalten.
 {% endhint %}
 
 Die API wird als `compileOnly`-Abhängigkeit eingebunden. Das surf-core-Plugin der jeweiligen Plattform muss auf dem Server laufen, um zur Laufzeit verfügbar zu sein.
@@ -28,7 +28,7 @@ surfMinestomApi {
 }
 ```
 
-`withCorePaper()` bzw. `withCoreMinestom()` fügt `dev.slne.surf.core:surf-core-api-paper` bzw. `surf-core-api-minestom` als `compileOnly`-Abhängigkeit hinzu und registriert gleichzeitig `surf-core-paper` bzw. `surf-core-minestom` als benötigte Plugin-Abhängigkeit. Damit wird surf-core vor deinem Plugin geladen; eine eigene Plugin-Abhängigkeit musst du nicht mehr deklarieren.
+`withCorePaper()` bzw. `withCoreMinestom()` fügt `dev.slne.surf.core:surf-core-api-paper` bzw. `surf-core-api-minestom` als `compileOnly`-Abhängigkeit hinzu und registriert gleichzeitig `surf-core-paper` bzw. `surf-core-minestom` als benötigte Plugin-Abhängigkeit. Damit wird surf-core vor deinem Plugin geladen; eine eigene Plugin-Abhängigkeit musst du nicht deklarieren.
 
 {% hint style="info" %}
 Für plattformunabhängige Module gibt es `withCoreCommon()` (`surf-core-api-common`), für Velocity `withCoreVelocity()`.
@@ -60,5 +60,4 @@ Greife erst nach dem Start des surf-core-Plugins auf `SurfChatApi` zu. Ein zu fr
 ## Externe Links
 
 * [GitHub – surf-player Repository (surf-core)](https://github.com/SLNE-Development/surf-player)
-* [GitHub – README (öffentliche API)](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/README.md)
-* [GitHub – Migration von Befehlen, Permissions und API](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/docs/command-migration.md)
+* [GitHub – Chat-API](https://github.com/SLNE-Development/surf-player/tree/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/chat)

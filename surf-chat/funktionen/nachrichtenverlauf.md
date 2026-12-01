@@ -7,7 +7,7 @@ description: >-
 
 # Nachrichtenverlauf
 
-Die Chat-Funktion von surf-core speichert alle gesendeten Nachrichten persistent. Über `SurfChatApi.lookupHistory(...)` lässt sich der Verlauf gefiltert abrufen. Für Admins gibt es zusätzlich `/surfcore chat lookup [--filter wert ...]` (die verfügbaren Filter zeigt `/surfcore chat filters [page]`; früher `/surfchat lookup` und `/surfchat lookuphelp`).
+Die Chat-Funktion von surf-core speichert alle gesendeten Nachrichten persistent. Über `SurfChatApi.lookupHistory(...)` lässt sich der Verlauf gefiltert abrufen. Für Admins gibt es zusätzlich `/surfcore chat lookup [--filter wert ...]` (die verfügbaren Filter zeigt `/surfcore chat filters [page]`).
 
 ## HistoryEntry
 

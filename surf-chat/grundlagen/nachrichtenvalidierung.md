@@ -31,10 +31,6 @@ result is MessageValidationResult.Success                    // true, wenn die V
 (result as? MessageValidationResult.Failure)?.error          // MessageValidationError oder null
 ```
 
-{% hint style="info" %}
-`isSuccess()` und `getErrorOrNull()` gibt es in surf-core nicht mehr. Verwende stattdessen `!result.isFailure()` bzw. die Ausdrücke oben.
-{% endhint %}
-
 ### Beispiel
 
 ```kotlin
@@ -67,8 +63,8 @@ Alle Fehlertypen erben von `MessageValidationError` und besitzen:
 | `AutoDisabled`     | Zu viele Spieler          | Chat wurde automatisch deaktiviert (z. B. Überlastung)        |
 | `ChatDisabled`     | Chat deaktiviert          | Der Chat ist auf diesem Server deaktiviert                    |
 
-{% hint style="warning" %}
-Die Fehlertypen `DenylistedWord`, `BadLink`, `BadCharacters` und `TooOften` gibt es in surf-core nicht mehr, da diese Prüfungen (Denylist, Link- und Zeichenprüfung) entfallen sind. Ein exhaustives `when` über `MessageValidationError` muss nur noch die vier Fehlerklassen oben behandeln. `MessageValidationError` ist jetzt eine eigene Klasse im Paket `dev.slne.surf.core.api.chat.message` und nicht mehr in `MessageValidationResult` verschachtelt.
+{% hint style="info" %}
+`MessageValidationError` ist eine sealed class im Paket `dev.slne.surf.core.api.chat.message`. Ein exhaustives `when` behandelt genau die vier Fehlerklassen oben.
 {% endhint %}
 
 ---

@@ -50,9 +50,7 @@ suspend fun sendSignedMessage(
 
 Versendet eine kryptografisch signierte Nachricht von einem Spieler an einen anderen. Die Signatur wird von Minecraft für die Chat-Authentifizierung verwendet. Der Absender muss auf diesem Server sein, der Empfänger kann irgendwo im Netzwerk sein.
 
-{% hint style="warning" %}
-Die Reihenfolge der Parameter hat sich gegenüber der alten surf-chat-API geändert: `signedMessage` steht jetzt nach `senderUuid` und `targetUuid`. Über die `ChatCapability` lautet der Aufruf `sendSignedMessage(targetUuid, signedMessage, contentComponent)`.
-{% endhint %}
+Über die `ChatCapability` des Absenders lautet der Aufruf `sendSignedMessage(targetUuid, signedMessage, contentComponent)`.
 
 ### Nachricht löschen (lokal)
 
@@ -166,11 +164,6 @@ suspend fun passAutoMod(messageData: MessageData)
 ```
 
 Führt die KI-Moderation für die Nachricht aus. Sie läuft nur, wenn sie in der Konfiguration aktiviert ist (`enabled: true`) und ein API-Key hinterlegt ist.
-
-{% hint style="info" %}
-Die frühere Denylist (Wortlisten, Link- und Zeichenprüfung) gibt es in surf-core nicht mehr.
-{% endhint %}
-
 ---
 
 ## Externe Links

@@ -98,7 +98,7 @@ object IgnoreListProcessor : PreChatProcessor {
 
 ## Befehle
 
-Spieler verwalten ihre Ignore-Liste mit `/ignore add <player>`, `/ignore remove <player>` und `/ignore list [page]` (früher: `/ignore <spieler>` als Toggle und `/ignore #list`). Team-Mitglieder mit der Permission `surf.core.chat.ignore.exempt` können nicht ignoriert werden.
+Spieler verwalten ihre Ignore-Liste mit `/ignore add <player>`, `/ignore remove <player>` und `/ignore list [page]`. Team-Mitglieder mit der Permission `surf.core.chat.ignore.exempt` können nicht ignoriert werden.
 
 ---
 

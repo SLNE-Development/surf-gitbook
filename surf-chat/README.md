@@ -10,7 +10,7 @@ metaLinks: {}
 # Willkommen bei surf-chat
 
 {% hint style="info" %}
-surf-chat ist Teil von **surf-core** ab Version 3.0.0 (Repository [SLNE-Development/surf-player](https://github.com/SLNE-Development/surf-player)). Die Chat-API liegt im Paket `dev.slne.surf.core.api.chat` und wird über `withCorePaper()` bzw. `withCoreMinestom()` eingebunden; die Plugins heißen `surf-core-paper` und `surf-core-minestom`. Admin-Befehle findest du unter `/surfcore chat ...` (früher `/surfchat`). Die Denylist wurde entfernt.
+surf-chat ist die Chat-Funktion von **surf-core** (Repository [SLNE-Development/surf-player](https://github.com/SLNE-Development/surf-player)). Die Chat-API liegt im Paket `dev.slne.surf.core.api.chat` und wird über `withCorePaper()` bzw. `withCoreMinestom()` eingebunden; die Plugins heißen `surf-core-paper` und `surf-core-minestom`. Admin-Befehle findest du unter `/surfcore chat ...`.
 {% endhint %}
 
 surf-chat stellt ein vollständiges Chat-Management-System für Paper- und Minestom-Server bereit. Es unterstützt verschiedene Nachrichtentypen, ein mehrstufiges Verarbeitungssystem mit Chat-Prozessoren, automatische Moderation, eine Ignore-Liste sowie einen durchsuchbaren Nachrichtenverlauf.
@@ -27,4 +27,3 @@ surf-chat stellt ein vollständiges Chat-Management-System für Paper- und Mines
 
 * [GitHub – surf-player Repository (surf-core)](https://github.com/SLNE-Development/surf-player)
 * [GitHub – Chat-API](https://github.com/SLNE-Development/surf-player/tree/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/chat)
-* [GitHub – Migration von Befehlen, Permissions und API](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/docs/command-migration.md)
