@@ -7,7 +7,7 @@ description: >-
 
 # Nachrichtenverlauf
 
-Die Chat-Funktion von surf-player speichert alle gesendeten Nachrichten persistent. Über `SurfChatApi.lookupHistory(...)` lässt sich der Verlauf gefiltert abrufen. Für Admins gibt es zusätzlich `/surfplayer chat lookup [--filter wert ...]` (die verfügbaren Filter zeigt `/surfplayer chat filters [seite]`; früher `/surfchat lookup` und `/surfchat lookuphelp`).
+Die Chat-Funktion von surf-core speichert alle gesendeten Nachrichten persistent. Über `SurfChatApi.lookupHistory(...)` lässt sich der Verlauf gefiltert abrufen. Für Admins gibt es zusätzlich `/surfcore chat lookup [--filter wert ...]` (die verfügbaren Filter zeigt `/surfcore chat filters [page]`; früher `/surfchat lookup` und `/surfchat lookuphelp`).
 
 ## HistoryEntry
 
@@ -49,11 +49,11 @@ data class HistoryEntry(
 ### Hilfsmethoden
 
 ```kotlin
-// Sender als SurfPlayer laden (Suspend)
-val sender = entry.sender()
+// Sender als SurfPlayer (keine Suspend-Funktion)
+val sender: SurfPlayer = entry.sender()
 
-// Empfänger als SurfPlayer laden (Suspend, null wenn kein Empfänger)
-val receiver = entry.receiver()
+// Empfänger als SurfPlayer (null wenn kein Empfänger)
+val receiver: SurfPlayer? = entry.receiver()
 ```
 
 ---
@@ -73,7 +73,8 @@ data class HistoryFilter(
     val server: String?,
     val deleted: Boolean?,
     val deletedBy: SerializableUUID?,
-    val limit: Int = 100
+    val limit: Int = 100,
+    val message: String? = null
 )
 ```
 
@@ -90,6 +91,7 @@ data class HistoryFilter(
 | `deleted`      | `Boolean?`        | `true` = nur gelöschte, `false` = nur nicht gelöschte, `null` = alle        |
 | `deletedBy`    | `UUID?`           | Nur Nachrichten, die von diesem Moderator gelöscht wurden                    |
 | `limit`        | `Int`             | Maximale Anzahl zurückgegebener Einträge (Standard: `100`)                   |
+| `message`      | `String?`         | Nur Nachrichten, deren Text diesen Wert enthält (ohne Groß-/Kleinschreibung) |
 
 ### Leerer Filter
 
@@ -149,5 +151,5 @@ val conversation = SurfChatApi.lookupHistory(filter)
 
 ## Externe Links
 
-* [GitHub – HistoryEntry.kt](https://github.com/SLNE-Development/surf-player/blob/version/26.3/api/src/main/kotlin/dev/slne/surf/player/api/chat/entry/HistoryEntry.kt)
-* [GitHub – HistoryFilter.kt](https://github.com/SLNE-Development/surf-player/blob/version/26.3/api/src/main/kotlin/dev/slne/surf/player/api/chat/entry/HistoryFilter.kt)
+* [GitHub – HistoryEntry.kt](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/chat/entry/HistoryEntry.kt)
+* [GitHub – HistoryFilter.kt](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/chat/entry/HistoryFilter.kt)

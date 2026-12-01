@@ -44,6 +44,9 @@ val key = SettingKey.ofDouble(Key.key("ui", "brightness"), defaultValue = 1.0)
 
 // String-Einstellung (Standard: "")
 val key = SettingKey.ofString(Key.key("profile", "status"), defaultValue = "Keine Angabe")
+
+// Enum-Einstellung (unbekannte Werte fallen auf den Standardwert zurück)
+val key = SettingKey.ofEnum(Key.key("chat", "advancement-messages"), defaultValue = AdvancementMessageVisibility.ALL)
 ```
 
 {% hint style="info" %}
@@ -69,4 +72,4 @@ Zwei `SettingKey`-Instanzen gelten als gleich, wenn ihr `key` identisch ist. Der
 
 ## Externe Links
 
-* [GitHub – SettingKey.kt](https://github.com/SLNE-Development/surf-player/blob/version/26.3/api/src/main/kotlin/dev/slne/surf/player/api/settings/setting/SettingKey.kt)
+* [GitHub – SettingKey.kt](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/settings/setting/SettingKey.kt)

@@ -1,13 +1,13 @@
 ---
 description: >-
   surf-nametag steuert die Namensschilder (Nametags) von Spielern auf
-  Packet-Ebene. Die API ist Teil von surf-player.
+  Packet-Ebene. Die API ist Teil von surf-core.
 icon: tag
 ---
 
 # surf-nametag
 
-surf-nametag ist Teil von **surf-player** (Monorepo [SLNE-Development/surf-player](https://github.com/SLNE-Development/surf-player)). Die API stellt Funktionen bereit, um die Namensschilder von Spielern zu steuern: Aktualisierungen anhalten und die Sichtbarkeit für alle Betrachter überschreiben.
+surf-nametag ist ab Version 3.0.0 Teil von **surf-core** (Repository [SLNE-Development/surf-player](https://github.com/SLNE-Development/surf-player)). Die API stellt Funktionen bereit, um die Namensschilder von Spielern zu steuern: Aktualisierungen anhalten und die Sichtbarkeit für alle Betrachter überschreiben.
 
 {% hint style="warning" %}
 Die frühere API für einzelne Betrachter (`showNametag`, `hideNametag`, `setNametag`, `resetNametag`) und das Artefakt `dev.slne.surf:surf-nametag-api` gibt es nicht mehr. Nametags sind auf **Paper** und **Minestom** verfügbar, nicht auf Velocity.
@@ -16,27 +16,29 @@ Die frühere API für einzelne Betrachter (`showNametag`, `hideNametag`, `setNam
 ## Installation
 
 ```kotlin
-repositories {
-    maven("https://reposilite.slne.dev/releases")
+// Paper
+surfPaperPluginApi {
+    withCorePaper()
 }
 
-dependencies {
-    compileOnly("dev.slne.surf.player:surf-player-api:1.0.3")
+// Minestom
+surfMinestomApi {
+    withCoreMinestom()
 }
 ```
 
-Damit das Plugin vor deinem geladen wird, deklariere eine Abhängigkeit auf `surf-player-paper` (Paper) bzw. `surf-player-minestom` (Minestom). Die Einrichtung ist unter [Installation von surf-chat](../../surf-chat/getting-started/installation.md) beschrieben und gilt für alle Features von surf-player.
+`withCorePaper()` bzw. `withCoreMinestom()` bindet die surf-core-API als `compileOnly` ein und registriert `surf-core-paper` bzw. `surf-core-minestom` als benötigte Plugin-Abhängigkeit. Das frühere Artefakt `dev.slne.surf.player:surf-player-api` gibt es nicht mehr. Die Einrichtung ist unter [Installation von surf-chat](../../surf-chat/getting-started/installation.md) beschrieben und gilt für alle Features von surf-core.
 
 ## API-Übersicht
 
-Die API ist über das Companion-Objekt von `SurfNametagApi` direkt erreichbar:
+Die API ist über das Companion-Objekt von `SurfNametagApi` direkt erreichbar (alternativ über `SurfCoreApi.nametags`):
 
 ```kotlin
-import dev.slne.surf.player.api.nametag.SurfNametagApi
-import dev.slne.surf.player.api.nametag.nametag.NametagVisibility
+import dev.slne.surf.core.api.nametag.SurfNametagApi
+import dev.slne.surf.core.api.nametag.nametag.NametagVisibility
 ```
 
-Alles, was einen einzelnen Spieler betrifft, ist zusätzlich über die `NametagCapability` erreichbar (`SurfPlayerApi.player(uuid)`).
+Alles, was einen einzelnen Spieler betrifft, ist zusätzlich über die `NametagCapability` erreichbar (`SurfCoreApi.player(uuid)`).
 
 ### Aktualisierungen anhalten
 
@@ -66,7 +68,7 @@ fun resetNametagVisibility(playerUuid: UUID)
 ## Beispiel
 
 ```kotlin
-val player = SurfPlayerApi.player(targetUuid)
+val player = SurfCoreApi.player(targetUuid)
 
 // Namensschild für alle ausblenden
 player.setNametagVisibility(NametagVisibility.NEVER)
@@ -74,7 +76,7 @@ player.setNametagVisibility(NametagVisibility.NEVER)
 // Zurück zur konfigurierten Sichtbarkeit
 player.resetNametagVisibility()
 
-// Dasselbe ohne SurfCommunityPlayer
+// Dasselbe ohne SurfPlayer
 SurfNametagApi.setNametagVisibility(targetUuid, NametagVisibility.NEVER)
 SurfNametagApi.resetNametagVisibility(targetUuid)
 ```
@@ -85,10 +87,10 @@ Spieler können fremde Namensschilder über die Einstellung `SettingKeys.SHOW_NA
 
 ## Befehle
 
-Das Plugin kann mit `/surfplayer nametag reload` neu geladen werden (Permission `surf.player.admin.nametag.reload`).
+Die Nametags können mit `/surfcore nametag reload` neu geladen werden (Permission `surf.core.admin.nametag.reload`).
 
 ## Externe Links
 
-* [GitHub – surf-player Repository](https://github.com/SLNE-Development/surf-player)
-* [GitHub – Nametag-API](https://github.com/SLNE-Development/surf-player/tree/version/26.3/api/src/main/kotlin/dev/slne/surf/player/api/nametag)
-* [GitHub – SurfNametagApi.kt](https://github.com/SLNE-Development/surf-player/blob/version/26.3/api/src/main/kotlin/dev/slne/surf/player/api/nametag/SurfNametagApi.kt)
+* [GitHub – surf-player Repository (surf-core)](https://github.com/SLNE-Development/surf-player)
+* [GitHub – Nametag-API](https://github.com/SLNE-Development/surf-player/tree/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/nametag)
+* [GitHub – SurfNametagApi.kt](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/nametag/SurfNametagApi.kt)

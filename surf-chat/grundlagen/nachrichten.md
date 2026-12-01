@@ -2,7 +2,7 @@
 icon: envelope
 description: >-
   MessageData, MessageType und MessageContext sind die grundlegenden
-  Datenstrukturen der Chat-Funktion von surf-player. Sie repräsentieren Nachrichten und ihren
+  Datenstrukturen der Chat-Funktion von surf-core. Sie repräsentieren Nachrichten und ihren
   Verarbeitungskontext.
 ---
 
@@ -69,18 +69,18 @@ data class MessageData(
 // Plaintext-Inhalt der Nachricht (lazy gecacht)
 val plainText: String = messageData.plainMessage
 
-// Sender-Spieler laden (Suspend)
-val sender = messageData.senderUser()
+// Sender als SurfPlayer
+val sender: SurfPlayer = messageData.senderUser()
 
-// Empfänger-Spieler laden (Suspend, null wenn kein Empfänger)
-val receiver = messageData.receiverUser()
+// Empfänger als SurfPlayer (null wenn kein Empfänger)
+val receiver: SurfPlayer? = messageData.receiverUser()
 
 // Kopie mit anderem Empfänger erstellen
 val modified = messageData.withReceiver(newReceiverUuid)
 ```
 
 {% hint style="info" %}
-`senderUser()` und `receiverUser()` sind Suspend-Funktionen. Sie laden den Spieler aus dem surf-core-Cache oder der Datenbank.
+`senderUser()` und `receiverUser()` sind keine Suspend-Funktionen mehr. Sie liefern einen `SurfPlayer` (`dev.slne.surf.core.api.player.SurfPlayer`), der nur die UUID hält. Daten wie den Namen liest du erst bei Bedarf, z. B. mit `sender.name` (nur online) oder `sender.lastKnownName()` (Suspend).
 {% endhint %}
 
 ---
@@ -143,6 +143,6 @@ val adminProcessor = PostChatProcessor { context ->
 
 ## Externe Links
 
-* [GitHub – MessageData.kt](https://github.com/SLNE-Development/surf-player/blob/version/26.3/api/src/main/kotlin/dev/slne/surf/player/api/chat/message/MessageData.kt)
-* [GitHub – MessageContext.kt](https://github.com/SLNE-Development/surf-player/blob/version/26.3/api/src/main/kotlin/dev/slne/surf/player/api/chat/message/MessageContext.kt)
-* [GitHub – MessageType.kt](https://github.com/SLNE-Development/surf-player/blob/version/26.3/api/src/main/kotlin/dev/slne/surf/player/api/chat/message/MessageType.kt)
+* [GitHub – MessageData.kt](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/chat/message/MessageData.kt)
+* [GitHub – MessageContext.kt](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/chat/message/MessageContext.kt)
+* [GitHub – MessageType.kt](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/chat/message/MessageType.kt)

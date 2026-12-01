@@ -7,23 +7,23 @@ icon: gear
 
 # SurfSettingsApi
 
-`SurfSettingsApi` ist das Hauptinterface der Settings-Funktion von surf-player. Es erlaubt den typsicheren Zugriff auf Spielereinstellungen, das persistente Speichern von Werten sowie das Öffnen des Einstellungs-GUIs.
+`SurfSettingsApi` ist das Hauptinterface der Settings-Funktion von surf-core. Es erlaubt den typsicheren Zugriff auf Spielereinstellungen, das persistente Speichern von Werten sowie das Öffnen des Einstellungs-GUIs.
 
 ## Zugriff
 
-Die API ist über das Companion-Objekt direkt erreichbar:
+Die API ist über das Companion-Objekt direkt erreichbar (alternativ über `SurfCoreApi.settings`):
 
 ```kotlin
-import dev.slne.surf.player.api.settings.SurfSettingsApi
-import dev.slne.surf.player.api.settings.setting.SettingKeys
+import dev.slne.surf.core.api.settings.SurfSettingsApi
+import dev.slne.surf.core.api.settings.setting.SettingKeys
 
 val value = SurfSettingsApi.getSettingValue(player.uniqueId, SettingKeys.CHAT_PINGS)
 ```
 
-Alles, was einen einzelnen Spieler betrifft, ist zusätzlich über die `SettingsCapability` erreichbar (`SurfPlayerApi.player(uuid)`):
+Alles, was einen einzelnen Spieler betrifft, ist zusätzlich über die `SettingsCapability` erreichbar (`SurfCoreApi.player(uuid)`):
 
 ```kotlin
-val player = SurfPlayerApi.player(player.uniqueId)
+val player = SurfCoreApi.player(player.uniqueId)
 
 player.setting(SettingKeys.CHAT_PINGS)                // gecachter Wert
 player.loadSetting(SettingKeys.CHAT_PINGS)            // lädt den Wert zuerst (suspend)
@@ -119,9 +119,9 @@ SurfSettingsApi.openSettingsGui(player.uniqueId)
 ## Vollständiges Beispiel
 
 ```kotlin
-import dev.slne.surf.player.api.settings.SurfSettingsApi
-import dev.slne.surf.player.api.settings.setting.SettingKey
-import dev.slne.surf.player.api.settings.setting.SettingKeys
+import dev.slne.surf.core.api.settings.SurfSettingsApi
+import dev.slne.surf.core.api.settings.setting.SettingKey
+import dev.slne.surf.core.api.settings.setting.SettingKeys
 import net.kyori.adventure.key.Key
 
 // Eigenen Key definieren
@@ -148,5 +148,5 @@ suspend fun disableFeature(playerUuid: UUID) {
 
 ## Externe Links
 
-* [GitHub – SurfSettingsApi.kt](https://github.com/SLNE-Development/surf-player/blob/version/26.3/api/src/main/kotlin/dev/slne/surf/player/api/settings/SurfSettingsApi.kt)
-* [GitHub – SettingsCapability.kt](https://github.com/SLNE-Development/surf-player/blob/version/26.3/api/src/main/kotlin/dev/slne/surf/player/api/settings/SettingsCapability.kt)
+* [GitHub – SurfSettingsApi.kt](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/settings/SurfSettingsApi.kt)
+* [GitHub – SettingsCapability.kt](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/settings/SettingsCapability.kt)

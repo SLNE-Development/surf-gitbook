@@ -2,7 +2,7 @@
 icon: shield-check
 description: >-
   MessageValidationResult repräsentiert das Ergebnis einer Nachrichten-
-  prüfung. Es enthält alle möglichen Fehlertypen, die der Chat von surf-player beim
+  prüfung. Es enthält alle möglichen Fehlertypen, die der Chat von surf-core beim
   Verarbeiten einer Nachricht erkennt.
 ---
 
@@ -32,7 +32,7 @@ result is MessageValidationResult.Success                    // true, wenn die V
 ```
 
 {% hint style="info" %}
-`isSuccess()` und `getErrorOrNull()` gibt es in surf-player nicht mehr. Verwende stattdessen `!result.isFailure()` bzw. die Ausdrücke oben.
+`isSuccess()` und `getErrorOrNull()` gibt es in surf-core nicht mehr. Verwende stattdessen `!result.isFailure()` bzw. die Ausdrücke oben.
 {% endhint %}
 
 ### Beispiel
@@ -68,12 +68,12 @@ Alle Fehlertypen erben von `MessageValidationError` und besitzen:
 | `ChatDisabled`     | Chat deaktiviert          | Der Chat ist auf diesem Server deaktiviert                    |
 
 {% hint style="warning" %}
-Die Fehlertypen `DenylistedWord`, `BadLink`, `BadCharacters` und `TooOften` gibt es in surf-player nicht mehr, da diese Prüfungen (Denylist, Link- und Zeichenprüfung) entfallen sind. Ein exhaustives `when` über `MessageValidationError` muss nur noch die vier Fehlerklassen oben behandeln. `MessageValidationError` ist jetzt eine eigene Klasse im Paket `dev.slne.surf.player.api.chat.message` und nicht mehr in `MessageValidationResult` verschachtelt.
+Die Fehlertypen `DenylistedWord`, `BadLink`, `BadCharacters` und `TooOften` gibt es in surf-core nicht mehr, da diese Prüfungen (Denylist, Link- und Zeichenprüfung) entfallen sind. Ein exhaustives `when` über `MessageValidationError` muss nur noch die vier Fehlerklassen oben behandeln. `MessageValidationError` ist jetzt eine eigene Klasse im Paket `dev.slne.surf.core.api.chat.message` und nicht mehr in `MessageValidationResult` verschachtelt.
 {% endhint %}
 
 ---
 
 ## Externe Links
 
-* [GitHub – MessageValidationResult.kt](https://github.com/SLNE-Development/surf-player/blob/version/26.3/api/src/main/kotlin/dev/slne/surf/player/api/chat/message/MessageValidationResult.kt)
-* [GitHub – MessageValidationError.kt](https://github.com/SLNE-Development/surf-player/blob/version/26.3/api/src/main/kotlin/dev/slne/surf/player/api/chat/message/MessageValidationError.kt)
+* [GitHub – MessageValidationResult.kt](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/chat/message/MessageValidationResult.kt)
+* [GitHub – MessageValidationError.kt](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/chat/message/MessageValidationError.kt)

@@ -8,7 +8,7 @@ description: >-
 
 # Chat-Prozessoren
 
-Die Chat-Funktion von surf-player unterscheidet zwei Arten von Prozessoren: **Pre-Prozessoren** laufen, bevor eine Nachricht sichtbar wird, **Post-Prozessoren** laufen danach. Beide erhalten einen [`MessageContext`](../grundlagen/nachrichten.md#messagecontext).
+Die Chat-Funktion von surf-core unterscheidet zwei Arten von Prozessoren: **Pre-Prozessoren** laufen, bevor eine Nachricht sichtbar wird, **Post-Prozessoren** laufen danach. Beide erhalten einen [`MessageContext`](../grundlagen/nachrichten.md#messagecontext).
 
 ## PreChatProcessor
 
@@ -121,5 +121,5 @@ Die Prozessoren werden intern verwaltet. Die früheren Klassen `ChatProcessorReg
 
 ## Externe Links
 
-* [GitHub – PreChatProcessor.kt](https://github.com/SLNE-Development/surf-player/blob/version/26.3/api/src/main/kotlin/dev/slne/surf/player/api/chat/processor/PreChatProcessor.kt)
-* [GitHub – PostChatProcessor.kt](https://github.com/SLNE-Development/surf-player/blob/version/26.3/api/src/main/kotlin/dev/slne/surf/player/api/chat/processor/PostChatProcessor.kt)
+* [GitHub – PreChatProcessor.kt](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/chat/processor/PreChatProcessor.kt)
+* [GitHub – PostChatProcessor.kt](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/chat/processor/PostChatProcessor.kt)

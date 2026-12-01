@@ -7,7 +7,7 @@ icon: list
 
 # SettingKeys
 
-Das Objekt `SettingKeys` enthält alle standardmäßig registrierten [`SettingKey`](setting-key.md)-Instanzen von surf-player. Es dient als einzige Quelle der Wahrheit für die Schlüsselnamen und Standardwerte.
+Das Objekt `SettingKeys` enthält alle standardmäßig registrierten [`SettingKey`](setting-key.md)-Instanzen von surf-core. Es dient als einzige Quelle der Wahrheit für die Schlüsselnamen und Standardwerte.
 
 ## Chat
 
@@ -15,6 +15,7 @@ Das Objekt `SettingKeys` enthält alle standardmäßig registrierten [`SettingKe
 | -------------------------- | --------- | -------- | ----------------------------------------------------- |
 | `CHAT_PINGS`               | `Boolean` | `true`   | Spieler kann im Chat angepingt werden                 |
 | `CHAT_DEATH_MESSAGES`      | `Boolean` | `true`   | Todesnachrichten werden im Chat angezeigt             |
+| `CHAT_ADVANCEMENT_MESSAGES`| `AdvancementMessageVisibility` | `ALL` | Welche Fortschrittsnachrichten angezeigt werden (`ALL`, `OWN`, `NONE`) |
 | `DIRECT_MESSAGES`          | `Boolean` | `true`   | Direktnachrichten (private Nachrichten) aktiviert     |
 | `CONNECTION_MESSAGES`      | `Boolean` | `true`   | Verbindungs-/Abmeldenachrichten werden angezeigt      |
 
@@ -52,6 +53,12 @@ Das Objekt `SettingKeys` enthält alle standardmäßig registrierten [`SettingKe
 | ---------------------------- | --------- | -------- | ---------------------------------------------------- |
 | `AUTO_QUEUE_AFTER_RECONNECT` | `Boolean` | `true`   | Spieler wird nach einem Reconnect automatisch in die Warteschlange gestellt |
 
+## Sprache
+
+| Key                 | Typ                | Standard | Beschreibung                                                          |
+| ------------------- | ------------------ | -------- | --------------------------------------------------------------------- |
+| `LANGUAGE_OVERRIDE` | `LanguageOverride` | `AUTO`   | Sprache der surf-core-Texte (`AUTO` folgt der Client-Sprache, `DE`, `EN`) |
+
 {% hint style="info" %}
 Der frühere Key `SHOW_SCOREBOARD` (`scoreboard:show-scoreboard`) wurde entfernt.
 {% endhint %}
@@ -59,14 +66,15 @@ Der frühere Key `SHOW_SCOREBOARD` (`scoreboard:show-scoreboard`) wurde entfernt
 ## Verwendung
 
 ```kotlin
-import dev.slne.surf.player.api.settings.SurfSettingsApi
-import dev.slne.surf.player.api.settings.setting.SettingKeys
+import dev.slne.surf.core.api.SurfCoreApi
+import dev.slne.surf.core.api.settings.SurfSettingsApi
+import dev.slne.surf.core.api.settings.setting.SettingKeys
 
 // Wert eines Schlüssels lesen
 val showPings: Boolean = SurfSettingsApi.getSettingValue(player.uniqueId, SettingKeys.CHAT_PINGS)
 
 // Dasselbe über den Spieler (SettingsCapability)
-val showPings2: Boolean = SurfPlayerApi.player(player.uniqueId).setting(SettingKeys.CHAT_PINGS)
+val showPings2: Boolean = SurfCoreApi.player(player.uniqueId).setting(SettingKeys.CHAT_PINGS)
 ```
 
 {% hint style="warning" %}
@@ -75,4 +83,4 @@ Erstelle keine eigenen Keys mit denselben Namespace-Pfaden wie die vordefinierte
 
 ## Externe Links
 
-* [GitHub – SettingKeys.kt](https://github.com/SLNE-Development/surf-player/blob/version/26.3/api/src/main/kotlin/dev/slne/surf/player/api/settings/setting/SettingKeys.kt)
+* [GitHub – SettingKeys.kt](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/api/common/src/main/kotlin/dev/slne/surf/core/api/settings/setting/SettingKeys.kt)

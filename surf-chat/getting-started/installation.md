@@ -1,54 +1,38 @@
 ---
 icon: bolt
 description: >-
-  Erfahre, wie du die Chat-API von surf-player als Abhängigkeit in dein Projekt einbindest.
+  Erfahre, wie du die Chat-API von surf-core als Abhängigkeit in dein Projekt einbindest.
 ---
 
 # Installation
 
 {% hint style="info" %}
-surf-chat ist Teil von **surf-player**. Alle früheren Player-Plugins (surf-chat, surf-clan, surf-friends, surf-settings, …) wurden im Monorepo [SLNE-Development/surf-player](https://github.com/SLNE-Development/surf-player) zusammengeführt. Die einzige öffentliche API ist `surf-player-api`; `dev.slne.surf:surf-chat-api` existiert nicht mehr.
+surf-chat ist Teil von **surf-core** (ab Version 3.0.0). Alle früheren Player-Plugins (surf-chat, surf-clan, surf-friends, surf-settings, …) wurden zuerst in surf-player zusammengeführt und mit surf-core 3.0.0 in surf-core übernommen (Repository [SLNE-Development/surf-player](https://github.com/SLNE-Development/surf-player)). Die Artefakte `dev.slne.surf:surf-chat-api` und `dev.slne.surf.player:surf-player-api` existieren nicht mehr; die Chat-API ist Teil von `surf-core-api`.
 {% endhint %}
 
-Die API wird als `compileOnly`-Abhängigkeit eingebunden. Das surf-player-Plugin der jeweiligen Plattform muss auf dem Server laufen, um zur Laufzeit verfügbar zu sein.
+Die API wird als `compileOnly`-Abhängigkeit eingebunden. Das surf-core-Plugin der jeweiligen Plattform muss auf dem Server laufen, um zur Laufzeit verfügbar zu sein.
 
 ## Abhängigkeit hinzufügen
 
-Füge surf-player-api in deiner `build.gradle.kts` als Abhängigkeit hinzu:
-
-```kotlin
-repositories {
-    maven("https://reposilite.slne.dev/releases")
-}
-
-dependencies {
-    compileOnly("dev.slne.surf.player:surf-player-api:1.0.3")
-}
-```
-
-{% hint style="info" %}
-surf-player setzt [surf-api](https://app.gitbook.com/s/gzrBT4z2A7XDMgPwFSv5/) voraus. Stelle sicher, dass das surf-api-Gradle-Plugin konfiguriert ist, bevor du surf-player-api einbindest.
-{% endhint %}
-
-## Plugin-Abhängigkeit deklarieren
-
-Damit surf-player vor deinem Plugin geladen wird, deklariere eine Abhängigkeit auf das Plugin deiner Plattform:
+Binde surf-core über das [surf-api](https://app.gitbook.com/s/gzrBT4z2A7XDMgPwFSv5/)-Gradle-Plugin in deiner `build.gradle.kts` ein:
 
 ```kotlin
 // Paper
 surfPaperPluginApi {
-    serverDependencies {
-        registerRequired("surf-player-paper")
-    }
+    withCorePaper()
 }
 
 // Minestom
-minestomPluginFile {
-    pluginDependencies {
-        register("surf-player-minestom")
-    }
+surfMinestomApi {
+    withCoreMinestom()
 }
 ```
+
+`withCorePaper()` bzw. `withCoreMinestom()` fügt `dev.slne.surf.core:surf-core-api-paper` bzw. `surf-core-api-minestom` als `compileOnly`-Abhängigkeit hinzu und registriert gleichzeitig `surf-core-paper` bzw. `surf-core-minestom` als benötigte Plugin-Abhängigkeit. Damit wird surf-core vor deinem Plugin geladen; eine eigene Plugin-Abhängigkeit musst du nicht mehr deklarieren.
+
+{% hint style="info" %}
+Für plattformunabhängige Module gibt es `withCoreCommon()` (`surf-core-api-common`), für Velocity `withCoreVelocity()`.
+{% endhint %}
 
 Der Chat ist auf Paper und Minestom verfügbar, nicht auf Velocity.
 
@@ -57,24 +41,24 @@ Der Chat ist auf Paper und Minestom verfügbar, nicht auf Velocity.
 Nach der Einbindung ist die API über das Companion-Objekt `SurfChatApi` direkt zugänglich:
 
 ```kotlin
-import dev.slne.surf.player.api.chat.SurfChatApi
+import dev.slne.surf.core.api.chat.SurfChatApi
 
 // Nachrichten-Verlauf abrufen
 val history = SurfChatApi.lookupHistory(HistoryFilter.empty())
 ```
 
-Alles, was einen einzelnen Spieler betrifft, erreichst du zusätzlich über `SurfPlayerApi.player(uuid)` (`ChatCapability`):
+Alles, was einen einzelnen Spieler betrifft, erreichst du zusätzlich über `SurfCoreApi.player(uuid)` (`ChatCapability`):
 
 ```kotlin
-val ignored = SurfPlayerApi.player(uuid).ignoreList()
+val ignored = SurfCoreApi.player(uuid).ignoreList()
 ```
 
 {% hint style="warning" %}
-Greife erst nach dem Start des surf-player-Plugins auf `SurfChatApi` zu. Ein zu früher Zugriff (z. B. während `onLoad`) führt zu einem Fehler, da der Service noch nicht registriert ist.
+Greife erst nach dem Start des surf-core-Plugins auf `SurfChatApi` zu. Ein zu früher Zugriff (z. B. während `onLoad`) führt zu einem Fehler, da der Service noch nicht registriert ist.
 {% endhint %}
 
 ## Externe Links
 
-* [GitHub – surf-player Repository](https://github.com/SLNE-Development/surf-player)
-* [GitHub – README (öffentliche API)](https://github.com/SLNE-Development/surf-player/blob/version/26.3/README.md)
-* [GitHub – Migration von Befehlen, Permissions und API](https://github.com/SLNE-Development/surf-player/blob/version/26.3/docs/command-migration.md)
+* [GitHub – surf-player Repository (surf-core)](https://github.com/SLNE-Development/surf-player)
+* [GitHub – README (öffentliche API)](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/README.md)
+* [GitHub – Migration von Befehlen, Permissions und API](https://github.com/SLNE-Development/surf-player/blob/feat/surf-core/docs/command-migration.md)
