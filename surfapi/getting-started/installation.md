@@ -74,7 +74,7 @@ group = "dev.slne.surf.example"
 version = findProperty("version") as String
 ```
 
-Die neuste surf-api Version findest du hier [Surf Maven](https://repo.slne.dev/#browse/browse:maven-public:dev%2Fslne%2Fsurf%2Fsurf-api-gradle-plugin). Um die neuste Version des Major Updates zu nutzen, nutze `<MC-VERSION>+` (z.b. 1.21.11+).
+Die neuste surf-api Version findest du hier [Surf Maven](https://repo.slne.dev/#browse/browse:maven-public:dev%2Fslne%2Fsurf%2Fsurf-api-gradle-plugin). Mit `"+"` als Version, wie in den Beispielen oben, nutzt Gradle automatisch die neuste Version. surf-api wird nicht mehr nach der Minecraft-Version versioniert, siehe [Versionsformat](versioning.md).
 
 {% hint style="warning" %}
 Bitte beachte, dass nur die neuste surf-api Version unterstützt wird.
@@ -185,3 +185,33 @@ plugins {
 }
 
 ```
+
+```kotlin
+plugins {
+  id("dev.slne.surf.api.gradle.minestom") // for minestom plugin modules (all core features, generates minestom-plugin.json from minestomPluginFile { })
+}
+
+plugins {
+  id("dev.slne.surf.api.gradle.minestom-server") // for the minestom server application (bootstraps the server jar, mixins and downloaded libraries)
+}
+
+plugins {
+  id("dev.slne.surf.api.gradle.minestom-relocations") // only applies the minestom relocations to an existing Shadow JAR, e.g. when merging multiple Surf Minestom plugins into one executable JAR
+}
+```
+
+## Einstellungen pro Plattform
+
+Jedes Plugin legt eine Extension an, über die du das Modul konfigurierst. Der Name der Extension ergibt sich aus der Plattform:
+
+| Plugin-ID (`dev.slne.surf.api.gradle.…`) | Extension               |
+| ---------------------------------------- | ----------------------- |
+| `core`                                   | `surfCoreApi`           |
+| `paper-plugin`                           | `surfPaperPluginApi`    |
+| `paper-raw`                              | `surfRawPaperApi`       |
+| `velocity`                               | `surfVelocityApi`       |
+| `standalone`                             | `surfStandaloneApi`     |
+| `minestom`                               | `surfMinestomApi`       |
+| `minestom-server`                        | `surfMinestomServerApi` |
+
+Für Minestom-Plugins wird zusätzlich über `minestomPluginFile { }` die `minestom-plugin.json` erzeugt. Ohne eigene Angabe nutzt `authors` den Standardwert `SLNE Development`.

@@ -33,10 +33,6 @@ Das Api-Modul des Projektes kann veröffentlicht werden und Zugriff auf die Funk
 
 Das Core-Modul des Projektes beinhaltet Klassen und Logik, welche von anderen internen Modulen genutzt werden können, aber nicht öffentlich über die Api zugänglich sind. Das Core-Modul sollte das Api Modul die [`core`](installation.md) Abhängigkeit beinhalten.
 
-### Fallback Module
-
-Das Fallback-Modul des Projektes beinhaltet Datenbank Logik, welche durch \[surf-database] bereitgestellt wird. Dieses wird nur benötigt, wenn eine Datenbankanbindung genutzt wird und kein Cloud-Plugin vorliegt.
-
 ### Paper Module
 
 Das Paper Module des Projektes beinhaltet jegliche Logik, welche auf dem Paper Server läuft. Die Hauptklasse des Moduls sollte `PaperMain` heißen. Das Paper Module sollte das Core Modul und die [`paper`](installation.md) Abhängigkeit beinhalten.
@@ -45,6 +41,6 @@ Das Paper Module des Projektes beinhaltet jegliche Logik, welche auf dem Paper S
 
 Das Velocity Module des Projektes beinhaltet jegliche Logik, welche auf dem Velocity Proxy läuft. Die Hauptklasse des Moduls sollte `VelocityMain` heißen. Das Velocity Module sollte das Core Modul und die [`velocity`](installation.md) Abhängigkeit beinhalten.
 
-{% hint style="warning" %}
-**Hinweis:** Cloud Module sind anders aufgebaut. Für weitere Informationen siehe das \[Cloud Dokumentation]
-{% endhint %}
+### Minestom Module
+
+Das Minestom Module des Projektes beinhaltet jegliche Logik, welche auf einem Minestom Server läuft. Es nutzt das [`minestom`](installation.md) Plugin, welches die `minestom-plugin.json` erzeugt. Der Minestom Server selbst wird mit dem Plugin `minestom-server` gebaut.
