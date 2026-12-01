@@ -8,8 +8,7 @@ icon: plus
 
 **Location Extensions**
 
-* `Location#distanceSquared`: Distanz von einem Ort zu einem anderen, quadriert
-* `Location#distance`: Distanz von einem Ort zum anderen
+* `Location#distanceSqt`: Quadrierte Distanz von einem Ort zu einem anderen (Infix-Funktion)
 
 Datum Extensions
 
@@ -36,9 +35,11 @@ Andere Extensions
 
 #### platformspezifische Erweiterungen (Paper)
 
-* `key(name: String)`: Erstellt einen NameSpacedKey vom ProvidingPlugin mit dem angegeben Namen
+* `namespacedKey(name: String)`: Erstellt einen NameSpacedKey vom ProvidingPlugin mit dem angegeben Namen
 * `forEachPlayer`: Geht alle Spieler des Servers durch und führt die angegebene Aktion mit ihnen aus
 * `Location#chunkX`: Berechnet die Chunk X Koordinate des Ortes
 * `Location#chunkZ`: Berechnet die Chunk Z Koordinate des Ortes
 * `Location#toVector3d`: Wandelt die Location in einen drei dimensionalen Vector um
-* `Listener#register`: Registriert den Listener
+* `Listener#register`: Registriert den Listener (optional mit Plugin; `Listener#unregister` hebt die Registrierung auf)
+* `forEachPlayerInRegion`: Wie `forEachPlayer`, aber Folia-sicher für Spieler in einer Region
+* `getCallingPlugin`: Ermittelt das aufrufende Plugin

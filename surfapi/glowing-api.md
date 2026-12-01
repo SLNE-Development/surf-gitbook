@@ -16,6 +16,7 @@ Die Glowing Api ist nur auf der Paper/Bukkit Plattform verfügbar.
 fun makeGlowing(target: Entity, viewer: Player, color: NamedTextColor? = null)
 fun makeGlowing(block: Block, viewer: Player, color: NamedTextColor)
 fun makeGlowing(location: Location, viewer: Player, color: NamedTextColor)
+fun makeGlowing(targetId: Int, teamId: String, viewer: Player, color: NamedTextColor? = null, otherFlags: Byte = 0)
 
 fun removeGlowing(target: Entity, viewer: Player)
 fun removeGlowing(targetId: Int, viewer: Player)
@@ -26,8 +27,8 @@ fun removeGlowing(location: Location, viewer: Player)
 
 {% code title="Beispiel" fullWidth="false" %}
 ```kotlin
-glowingApi.makeGlowing(player, viewer, NamedTextColor.RED)
+SurfGlowingApi.makeGlowing(player, viewer, NamedTextColor.RED)
 
-glowingApi.removeGlowing(player, viewer)
+SurfGlowingApi.removeGlowing(player, viewer)
 ```
 {% endcode %}

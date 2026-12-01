@@ -12,7 +12,7 @@ Sende eine Nachricht mit dem [SurfComponentBuilder](component-builder.md) an ein
 {% code overflow="wrap" expandable="true" %}
 ```kotlin
 player.sendText {
-    appendPrefix()
+    appendErrorPrefix()
     error("Das ist eine Fehlernachricht.")
 }
 ```
