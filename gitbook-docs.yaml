@@ -1,0 +1,36 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+version: 1
+site:
+  title: Developer Gitbook
+  structure:
+    - type: space
+      key: space-home
+      title: Developer Platform
+      path: home
+      default: true
+      content:
+        directory: ./home
+    - type: space
+      key: space-surf-core
+      title: surf-core
+      path: surf-core
+      content:
+        directory: ./surf-core
+    - type: space
+      key: space-surf-api
+      title: surf-api
+      path: surf-api
+      content:
+        directory: ./surfapi
+    - type: space
+      key: space-surf-chat
+      title: surf-chat
+      path: surf-chat
+      content:
+        directory: ./surf-chat
+    - type: space
+      key: space-changelog
+      title: Changelog
+      path: changelog
+      content:
+        directory: ./changelog
