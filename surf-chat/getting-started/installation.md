@@ -47,6 +47,8 @@ dependencies {
 // Minestom
 minestomPluginFile {
     pluginDependencies {
+        // Das surf-api-Plugin legt den Eintrag deaktiviert an; durch einen aktiven ersetzen.
+        remove(getByName("surf-core-minestom"))
         register("surf-core-minestom")
     }
 }
