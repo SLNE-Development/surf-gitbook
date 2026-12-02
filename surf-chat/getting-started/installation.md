@@ -14,24 +14,52 @@ Die API wird als `compileOnly`-Abhängigkeit eingebunden. Das surf-core-Plugin d
 
 ## Abhängigkeit hinzufügen
 
-Binde surf-core über das [surf-api](https://app.gitbook.com/s/gzrBT4z2A7XDMgPwFSv5/)-Gradle-Plugin in deiner `build.gradle.kts` ein:
+Lege die surf-core-Version im Version-Catalog deines Projekts fest:
+
+```toml
+# gradle/libs.versions.toml
+[versions]
+surf-core = "3.0.0"
+
+[libraries]
+surf-core-api-paper = { module = "dev.slne.surf.core:surf-core-api-paper", version.ref = "surf-core" }
+surf-core-api-minestom = { module = "dev.slne.surf.core:surf-core-api-minestom", version.ref = "surf-core" }
+```
+
+Binde die API dann mit dem [surf-api](https://app.gitbook.com/s/gzrBT4z2A7XDMgPwFSv5/)-Gradle-Plugin in deiner `build.gradle.kts` ein und trage `surf-core` als benötigte Plugin-Abhängigkeit ein, damit es vor deinem Plugin geladen wird:
 
 ```kotlin
 // Paper
+import dev.slne.surf.api.gradle.util.registerRequired
+
 surfPaperPluginApi {
-    withCorePaper()
+    serverDependencies {
+        registerRequired("surf-core-paper")
+    }
 }
 
-// Minestom
-surfMinestomApi {
-    withCoreMinestom()
+dependencies {
+    compileOnly(libs.surf.core.api.paper)
 }
 ```
 
-`withCorePaper()` bzw. `withCoreMinestom()` fügt `dev.slne.surf.core:surf-core-api-paper` bzw. `surf-core-api-minestom` als `compileOnly`-Abhängigkeit hinzu und registriert gleichzeitig `surf-core-paper` bzw. `surf-core-minestom` als benötigte Plugin-Abhängigkeit. Damit wird surf-core vor deinem Plugin geladen; eine eigene Plugin-Abhängigkeit musst du nicht deklarieren.
+```kotlin
+// Minestom
+minestomPluginFile {
+    pluginDependencies {
+        // Das surf-api-Plugin legt den Eintrag deaktiviert an; durch einen aktiven ersetzen.
+        remove(getByName("surf-core-minestom"))
+        register("surf-core-minestom")
+    }
+}
+
+dependencies {
+    compileOnly(libs.surf.core.api.minestom)
+}
+```
 
 {% hint style="info" %}
-Für plattformunabhängige Module gibt es `withCoreCommon()` (`surf-core-api-common`), für Velocity `withCoreVelocity()`.
+Die Hilfsfunktionen `withCorePaper()` / `withCoreMinestom()` des surf-api-Gradle-Plugins werden nicht mehr verwendet: Sie binden immer die neueste surf-core-Version (`+`) ein, auch über Hauptversionen hinweg. Für plattformunabhängige Module nutzt du `surf-core-api-common`, für Velocity `surf-core-api-velocity`; Details stehen im Entwickler-Einstieg der surf-core-Dokumentation.
 {% endhint %}
 
 Der Chat ist auf Paper und Minestom verfügbar, nicht auf Velocity.

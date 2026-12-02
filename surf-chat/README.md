@@ -10,7 +10,7 @@ metaLinks: {}
 # Willkommen bei surf-chat
 
 {% hint style="info" %}
-surf-chat ist die Chat-Funktion von **surf-core** (Repository [SLNE-Development/surf-player](https://github.com/SLNE-Development/surf-player)). Die Chat-API liegt im Paket `dev.slne.surf.core.api.chat` und wird über `withCorePaper()` bzw. `withCoreMinestom()` eingebunden; die Plugins heißen `surf-core-paper` und `surf-core-minestom`. Admin-Befehle findest du unter `/surfcore chat ...`.
+surf-chat ist die Chat-Funktion von **surf-core** (Repository [SLNE-Development/surf-player](https://github.com/SLNE-Development/surf-player)). Die Chat-API liegt im Paket `dev.slne.surf.core.api.chat` und kommt mit `surf-core-api-paper` bzw. `surf-core-api-minestom`, deren Version du im `libs.versions.toml` deines Projekts festlegst (siehe [Installation](getting-started/installation.md)); die Plugins heißen `surf-core-paper` und `surf-core-minestom`. Admin-Befehle findest du unter `/surfcore chat ...`.
 {% endhint %}
 
 surf-chat stellt ein vollständiges Chat-Management-System für Paper- und Minestom-Server bereit. Es unterstützt verschiedene Nachrichtentypen, ein mehrstufiges Verarbeitungssystem mit Chat-Prozessoren, automatische Moderation, eine Ignore-Liste sowie einen durchsuchbaren Nachrichtenverlauf.

@@ -7,7 +7,7 @@ icon: layer-group
 
 # Plattform-APIs
 
-Neben der gemeinsamen API (`surf-core-api-common`) gibt es je Plattform ein kleines Modul: `surf-core-api-paper`, `surf-core-api-velocity` und `surf-core-api-minestom`. Sie enthalten Umwandlungen zwischen Plattform-Spielern und [`SurfPlayer`](surf-player.md), den `PlayerViewer` für Vanish-Prüfungen und Befehlsargumente für CommandAPI. Mit `withCorePaper()`, `withCoreVelocity()` bzw. `withCoreMinestom()` sind sie eingebunden (siehe [Einstieg](README.md)).
+Neben der gemeinsamen API (`surf-core-api-common`) gibt es je Plattform ein kleines Modul: `surf-core-api-paper`, `surf-core-api-velocity` und `surf-core-api-minestom`. Sie enthalten Umwandlungen zwischen Plattform-Spielern und [`SurfPlayer`](surf-player.md), den `PlayerViewer` für Vanish-Prüfungen und Befehlsargumente für CommandAPI. Du bindest sie über den Version-Catalog deines Projekts ein, z. B. `compileOnly(libs.surf.core.api.paper)` (siehe [Einstieg](README.md#installation)).
 
 ## Spieler umwandeln
 
