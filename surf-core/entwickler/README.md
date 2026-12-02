@@ -13,21 +13,53 @@ surf-core stellt allen Plugins im Netzwerk eine gemeinsame API bereit: Spieler u
 
 ## Installation
 
-### Mit dem surf-api-Gradle-Plugin
+Jedes Projekt legt die surf-core-Version selbst fest, im Version-Catalog `gradle/libs.versions.toml`. So wechselt ein Plugin die Hauptversion von surf-core nur, wenn jemand die Zeile ändert, und nicht von selbst beim nächsten Build.
 
-Das surf-api-Gradle-Plugin kennt surf-core direkt. Rufe im Block deines Modultyps die passende `withCore…()`-Funktion auf:
+{% hint style="warning" %}
+Die Hilfsfunktionen `withCoreCommon()`, `withCorePaper()`, `withCoreVelocity()` und `withCoreMinestom()` des surf-api-Gradle-Plugins werden nicht mehr verwendet. Sie binden `surf-core-api-*` mit der Version `+` ein, also immer die neueste, auch über Hauptversionen hinweg. Bestehende Aufrufe ersetzt du durch die Schritte unten (und entfernst dabei eventuelle `resolutionStrategy`-Regeln, die `surf-core-api-*` auf eine Version festnageln).
+{% endhint %}
+
+### 1. Version im Catalog festlegen
+
+```toml
+# gradle/libs.versions.toml
+[versions]
+surf-core = "3.0.0"
+
+[libraries]
+surf-core-api-common = { module = "dev.slne.surf.core:surf-core-api-common", version.ref = "surf-core" }
+surf-core-api-paper = { module = "dev.slne.surf.core:surf-core-api-paper", version.ref = "surf-core" }
+surf-core-api-velocity = { module = "dev.slne.surf.core:surf-core-api-velocity", version.ref = "surf-core" }
+surf-core-api-minestom = { module = "dev.slne.surf.core:surf-core-api-minestom", version.ref = "surf-core" }
+```
+
+Trage nur die Bibliotheken ein, die du brauchst. Die Plattform-Artefakte enthalten `surf-core-api-common`. Die Artefakte liegen unter `https://reposilite.slne.dev/releases`; das surf-api-Gradle-Plugin bringt dieses Repository bereits mit.
+
+### 2. Abhängigkeit und Plugin-Abhängigkeit eintragen
+
+Binde die API als `compileOnly` ein und trage `surf-core` als benötigte Plugin-Abhängigkeit ein, damit surf-core vor deinem Plugin geladen wird. Hat das Modul Tests, die die API brauchen, kommt sie zusätzlich in `testImplementation`.
 
 {% tabs %}
 {% tab title="Paper" %}
 ```kotlin
+import dev.slne.surf.api.gradle.util.registerRequired
+
 plugins {
     id("dev.slne.surf.api.gradle.paper-plugin")
 }
 
 surfPaperPluginApi {
-    withCorePaper()
+    serverDependencies {
+        registerRequired("surf-core-paper")
+    }
+}
+
+dependencies {
+    compileOnly(libs.surf.core.api.paper)
 }
 ```
+
+Beim Modultyp `paper-raw` (`surfRawPaperApi`) trägst du `surf-core-paper` im `paper { serverDependencies { … } }`-Block von plugin-yml ein.
 {% endtab %}
 
 {% tab title="Velocity" %}
@@ -36,8 +68,14 @@ plugins {
     id("dev.slne.surf.api.gradle.velocity")
 }
 
-surfVelocityApi {
-    withCoreVelocity()
+velocityPluginFile {
+    pluginDependencies {
+        register("surf-core-velocity")
+    }
+}
+
+dependencies {
+    compileOnly(libs.surf.core.api.velocity)
 }
 ```
 {% endtab %}
@@ -48,8 +86,14 @@ plugins {
     id("dev.slne.surf.api.gradle.minestom")
 }
 
-surfMinestomApi {
-    withCoreMinestom()
+minestomPluginFile {
+    pluginDependencies {
+        register("surf-core-minestom")
+    }
+}
+
+dependencies {
+    compileOnly(libs.surf.core.api.minestom)
 }
 ```
 {% endtab %}
@@ -60,29 +104,18 @@ plugins {
     id("dev.slne.surf.api.gradle.core")
 }
 
-surfCoreApi {
-    withCoreCommon()
+dependencies {
+    compileOnly(libs.surf.core.api.common)
 }
 ```
+
+Ein plattformunabhängiges Modul ist kein Plugin und braucht keine Plugin-Abhängigkeit.
 {% endtab %}
 {% endtabs %}
 
-`withCore…()` fügt `dev.slne.surf.core:surf-core-api-<plattform>:+` als `compileOnly`-Abhängigkeit hinzu (`common`, `paper`, `velocity` oder `minestom`). Die Plattform-Artefakte enthalten `surf-core-api-common`. Zusätzlich trägt das Gradle-Plugin die Plugin-Abhängigkeit ein, damit surf-core vor deinem Plugin geladen wird:
+### Ohne surf-api-Gradle-Plugin
 
-| Modultyp | Block | Eingetragene Abhängigkeit |
-| --- | --- | --- |
-| Paper-Plugin (`paper-plugin`) | `surfPaperPluginApi` | `surf-core-paper` (required, `serverDependencies`) |
-| Velocity (`velocity`) | `surfVelocityApi` | `surf-core-velocity` (`pluginDependencies`) |
-| Minestom (`minestom`) | `surfMinestomApi` | `surf-core-minestom` (`pluginDependencies`) |
-| Plattformunabhängig (`core`) | `surfCoreApi` | keine (kein Plugin) |
-
-{% hint style="info" %}
-Beim Modultyp `paper-raw` (`surfRawPaperApi`) fügt `withCorePaper()` nur die Bibliothek hinzu; die Plugin-Abhängigkeit auf `surf-core-paper` trägst du dort selbst ein.
-{% endhint %}
-
-### Ohne Gradle-Plugin
-
-Die API-Artefakte liegen im öffentlichen Maven-Repository:
+Ohne das Gradle-Plugin trägst du das Repository selbst ein und deklarierst die Plugin-Abhängigkeit im Plugin-Deskriptor deiner Plattform (`paper-plugin.yml`, `velocity-plugin.json`, …):
 
 ```kotlin
 repositories {
@@ -90,32 +123,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("dev.slne.surf.core:surf-core-api-paper:<version>") // oder -common, -velocity, -minestom
-}
-```
-
-Dann musst du die Plugin-Abhängigkeit selbst deklarieren:
-
-```kotlin
-// Paper
-surfPaperPluginApi {
-    serverDependencies {
-        registerRequired("surf-core-paper")
-    }
-}
-
-// Velocity
-velocityPluginFile {
-    pluginDependencies {
-        register("surf-core-velocity")
-    }
-}
-
-// Minestom
-minestomPluginFile {
-    pluginDependencies {
-        register("surf-core-minestom")
-    }
+    compileOnly(libs.surf.core.api.paper) // oder common, velocity, minestom
 }
 ```
 
